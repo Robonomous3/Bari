@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mia Bari | Estate & Document Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ARISTOCRATIC DESIGN SYSTEM --- */
+        :root {
+            --primary-navy: #0F172A;
+            --deep-slate: #1E293B;
+            --gold-accent: #C5A880;
+            --gold-hover: #E2C799;
+            --off-white: #F8FAFC;
+            --pure-white: #FFFFFF;
+            --text-dark: #334155;
+            --text-muted: #64748B;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            background-color: var(--primary-navy);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            color: var(--gold-accent);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            color: var(--gold-hover);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--pure-white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            padding: 0.5rem 0.75rem;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background-color: var(--gold-accent);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        .nav-link:hover {
+            color: var(--gold-accent);
+        }
+
+        /* --- THE AUTHENTICATION WALL --- */
+        #auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .auth-card {
+            background: var(--pure-white);
+            padding: 3rem;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-top: 4px solid var(--gold-accent);
+        }
+
+        .auth-card h2 {
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .auth-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: var(--deep-slate);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #E2E8F0;
+            background: #F8FAFC;
+            border-radius: 4px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+            background: var(--pure-white);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-navy);
+            color: var(--gold-accent);
+            border: 1px solid var(--gold-accent);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .auth-btn:hover {
+            background: var(--gold-accent);
+            color: var(--primary-navy);
+        }
+
+        .error-msg {
+            color: #EF4444;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* --- CONTENT PROTECTED BLUR --- */
+        .protected-content {
+            filter: blur(10px);
+            pointer-events: none;
+            transition: var(--transition);
+            padding-top: 80px; /* offset for nav bar */
+        }
+
+        /* --- CORE LAYOUT SECTIONS --- */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold-accent);
+            margin: 0.75rem auto 0;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* HERO / ABOUT SECTION */
+        .hero-banner {
+            height: 450px;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1549556259-faf46453874e?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--pure-white);
+            border-bottom: 3px solid var(--gold-accent);
+        }
+
+        .hero-banner h1 {
+            font-size: 3.5rem;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border: 1px solid var(--gold-accent);
+            padding: 10px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* FAMILY TREE SECTION */
+        .tree-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .member-card {
+            background: var(--pure-white);
+            border: 1px solid rgba(197, 168, 128, 0.2);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-accent);
+        }
+
+        .member-card .generation {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-accent);
+            font-weight: 600;
+        }
+
+        .member-card h3 {
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .member-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* PROPERTY MANAGEMENT SECTION */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .property-card {
+            background: var(--pure-white);
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid #E2E8F0;
+            transition: var(--transition);
+        }
+
+        .property-card:hover {
+            border-color: var(--gold-accent);
+        }
+
+        .property-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .property-info {
+            padding: 2rem;
+        }
+
+        .property-info h3 {
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .property-meta {
+            font-size: 0.8rem;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .property-details {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        /* DOCUMENT PORTAL */
+        .doc-table-container {
+            background: var(--pure-white);
+            border: 1px solid rgba(197, 168, 128, 0.2);
+            overflow-x: auto;
+        }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .doc-table th {
+            background-color: var(--primary-navy);
+            color: var(--gold-accent);
+            font-family: 'Cinzel', serif;
+            padding: 1.2rem 1.5rem;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        .doc-table td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid #E2E8F0;
+            color: var(--text-dark);
+        }
+
+        .doc-table tr:hover {
+            background-color: #F8FAFC;
+        }
+
+        .btn-action {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            color: var(--primary-navy);
+            border: 1px solid var(--primary-navy);
+            transition: var(--transition);
+        }
+
+        .btn-action:hover {
+            background: var(--primary-navy);
+            color: var(--gold-accent);
+            border-color: var(--primary-navy);
+        }
+
+        /* GALLERY SECTION */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            height: 280px;
+            border: 1px solid rgba(197, 168, 128, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay p {
+            color: var(--gold-accent);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+        }
+
+        /* CONTACT SECTION */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .contact-card {
+            background: var(--pure-white);
+            border-top: 3px solid var(--gold-accent);
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .contact-card h3 {
+            color: var(--primary-navy);
+            margin-bottom: 0.3rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-card .role {
+            color: var(--gold-accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .contact-details p {
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+        }
+
+        .contact-details strong {
+            color: var(--deep-slate);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--primary-navy);
+            color: #94A3B8;
+            text-align: center;
+            padding: 3rem 2rem;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(197, 168, 128, 0.2);
+        }
+
+        footer p {
+            color: var(--gold-accent);
+            margin-bottom: 0.5rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* --- RESPONSIVE MOBILE FIXES --- */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; } /* Simplified for structural single page demo */
+            .about-grid { grid-template-columns: 1fr; gap: 2rem;}
+            .hero-banner h1 { font-size: 2.2rem; }
+            .auth-card { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="auth-overlay">
+        <div class="auth-card">
+            <h2>THE TALUKDER BARI</h2>
+            <p>TALUKDER Estate Archive Portal</p>
+            
+            <div class="form-group">
+                <label for="user-email">Authorized Email Address</label>
+                <input type="email" id="user-email" placeholder="name@miabari.com">
+            </div>
+            <div class="form-group">
+                <label for="access-token">Admin Security Token</label>
+                <input type="password" id="access-token" placeholder="Enter secure access key">
+            </div>
+            
+            <p style="font-size:0.75rem; margin-top:-0.5rem; color:var(--gold-accent);">
+                * For preview deployment verification use token code: <strong>Bari2026</strong>
+            </p>
+
+            <button class="auth-btn" onclick="verifyAccess()">Verify Identity</button>
+            <div id="error-message" class="error-msg">Invalid Access Token. Access Denied.</div>
+        </div>
+    </div>
+
+    <div id="main-portal" class="protected-content">
+        
+        <header>
+            <div class="nav-container">
+                <a href="#" class="logo">THE TALUKDER BARI</a>
+                <ul class="nav-menu">
+                    <li><a href="#about" class="nav-link">History</a></li>
+                    <li><a href="#tree" class="nav-link">Family Tree</a></li>
+                    <li><a href="#properties" class="nav-link">Properties</a></li>
+                    <li><a href="#documents" class="nav-link">Document Portal</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <div class="hero-banner">
+            <div>
+                <h1>KHAIRAN TALUKDER BARI</h1>
+                <p style="text-transform: uppercase; letter-spacing: 3px; font-size: 1rem;">Est. 1874 — Heritage & Legacy Management</p>
+            </div>
+        </div>
+
+        <section id="about">
+            <h2 class="section-title">The TALUKDER FAMILY</h2>
+            <p class="section-subtitle">A century of heritage, land, and prestige</p>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Welcome to the private registry of The Talukder Bari estate. Founded in the late 19th century, our family estate has stood as an elegant landmark of social distinction, responsibility, and architectural mastery. Generation after generation has preserved the ancestral land holdings while responsibly scaling new modern structural projects.</p>
+                    <p>This digital repository serves as an official, high-security archive tracking our comprehensive property boundaries, verified family lineage trees, historical photos, and highly confidential legal deeds.</p>
+                </div>
+                <div>
+                    <img class="about-img" src="https://images.unsplash.com/photo-1599946347371-68eb71b16afc?auto=format&fit=crop&q=80&w=800" alt="Mia Bari Estate House">
+                </div>
+            </div>
+        </section>
+
+        <section id="tree">
+            <h2 class="section-title">The Lineage</h2>
+            <p class="section-subtitle">Verified Family Tree Registry</p>
+            
+            <div class="tree-grid">
+                <div class="member-card">
+                    <span class="generation">Gen I</span>
+                    <h3>Haji Mohammad Mohsin </h3>
+                    <p>Founding Patriarch</p>
+                </div>
+                <div class="member-card">
+                    <span class="generation">Gen II</span>
+                    <h3>Mohiuddin Mia</h3>
+      <p>  Elder Son of Haji Mohammad Mohsin </p>
+                  <h3>Abdul Mojid Talukder</h3>
+      <p>  Second Son of Haji Mohammad Mohsin </p>
+                  <h3>Abdul Hamid Talukder </h3>
+      <p>  Youngest Son of Haji Mohammad Mohsin </p>
+                </div>
+                <div class="member-card">
+                    <span class="generation">Gen III</span>
+           <h3>Abu Bakar  </h3>
+                    <p>Ender son of Mohiuddin Mia</p>
+                </div>
+                <div class="member-card">
+                    <span class="generation">Gen III</span>
+                    <h3>Md Anisul Haque Talukder  </h3>
+                    <p>Elder Son of Abdul Mozid Talukder </p>
+                </div>
+
+              <div class="member-card">
+                    <span class="generation">Gen III</span>
+           <h3>Md Ali Azam Talukder </h3>
+            <p>Elder son of Abdul Hamid Talukder </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="properties">
+            <h2 class="section-title">Khairan Estate</h2>
+            <p class="section-subtitle">Current Holdings Portfolio</p>
+            
+            <div class="property-grid">
+                <div class="property-card">
+                    <img class="property-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600" alt="Ancestral Homestead">
+                    <div class="property-info">
+                        <span class="property-meta">Ancestral Holding</span>
+                        <h3>The Grand Homestead</h3>
+                        <p class="property-details">A 000-acre estate comprised of original heritage manor houses, traditional gardens, and historical courtyards.</p>
+                        <span class="btn-action" style="cursor:default;">Status: Maintained</span>
+                    </div>
+                </div>
+                <div class="property-card">
+                    <img class="property-img" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80&w=600" alt="Commercial Complex">
+                    <div class="property-info">
+                        <span class="property-meta">Charity  Estate</span>
+                        <h3>School & Mosque</h3>
+                        <p class="property-details">A three stored primary  school and a jame mosque</p>
+                        <span class="btn-action" style="cursor:default;">Status: Open for all</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="documents">
+            <h2 class="section-title">The Document Vault</h2>
+            <p class="section-subtitle">Secured Land Deeds and Legal Paperwork</p>
+            
+            <div class="doc-table-container">
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th>Document Reference ID</th>
+                            <th>Asset Name</th>
+                            <th>Category Type</th>
+                            <th>Last Audited</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>#MB-DEED-1874-A</strong></td>
+                            <td>Grand Ancestral Homestead</td>
+                            <td>Original Land Deed (CS)</td>
+                            <td>Jan 2026</td>
+                            <td><a href="#" class="btn-action" onclick="alert('Downloading Secure PDF Encrypted Track File...')">Download PDF</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>#MB-TAX-2025-09</strong></td>
+                            <td>Old Talukder Bari</td>
+                            <td>Municipal Tax Ledger Clearance</td>
+                            <td> 2026</td>
+                            <td><a href="#" class="btn-action" onclick="alert('Opening secure viewer portal...')">View File</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>#MB-WAKF-M02</strong></td>
+                            <td>Talukder Bari Mosque</td>
+                            <td>Wakf/Trust Validation Certificate</td>
+                            <td>May 2025</td>
+                            <td><a href="#" class="btn-action" onclick="alert('Downloading Secure PDF Encrypted Track File...')">Download PDF</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2 class="section-title">The Archive</h2>
+            <p class="section-subtitle">Visual Memorabilia Gallery</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=500" alt="Vintage Interior">
+                    <div class="gallery-overlay"><p>Grand old mosque Artifacts</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&q=80&w=500" alt="Estate Grounds">
+                    <div class="gallery-overlay"><p>Mosque pond View</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=500" alt="Family Library">
+                    <div class="gallery-overlay"><p>School</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">The Talukder Bari Trust </h2>
+            <p class="section-subtitle">Official Direct Contact Registry</p>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>General</h3>
+                    <p class="role"General</p>
+                    <div class="contact-details">
+                        <p><strong>Email:</strong> legal@bari.com</p>
+                        <p><strong>Hotline:</strong> +880</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <h3School</h3>
+                    <p class="role">School</p>
+                    <div class="contact-details">
+                        <p><strong>Email:</strong> school@bari.com</p>
+                        <p><strong>Office Hours:</strong> Sun - Thu (10 AM - 4 PM)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>THE TALUKDER BARI ESTATE TRUST</p>
+            <div>All Rights Reserved &copy; 2026. Internal Family Documentation Portal.</div>
+        </footer>
+
+    </div>
+
+    <script>
+        function verifyAccess() {
+            var emailInput = document.getElementById("user-email").value;
+            var tokenInput = document.getElementById("access-token").value;
+            var errorMessage = document.getElementById("error-message");
+            var authOverlay = document.getElementById("auth-overlay");
+            var mainPortal = document.getElementById("main-portal");
+
+            // Simple demonstration security validation key rule
+            if(tokenInput === "Bari2026" && emailInput.trim() !== "") {
+                // Remove Blur Wall Visual Blocks
+                authOverlay.style.opacity = "0";
+                setTimeout(function(){
+                    authOverlay.style.display = "none";
+                }, 400);
+                mainPortal.style.filter = "blur(0px)";
+                mainPortal.style.pointerEvents = "auto";
+                window.scrollTo(0, 0);
+            } else {
+                // Flash Error Notification Feedback
+                errorMessage.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
